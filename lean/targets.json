@@ -9,5 +9,36 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-184716-1C4C-PeledTeeniCarmiCohenCorrelationMinorNormFNF",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d_A,d_B\\ge 2$ be integers, $d=\\min\\{d_A,d_B\\}$, and $D=\\max\\{d_A,d_B\\}$. Let $h$ be an integer with $\\sqrt{Dd}\\le h\\le d^2$. For a separable density matrix $\\rho$ on $\\mathbb{C}^{d_A}\\otimes\\mathbb{C}^{d_B}$, choose any Hilbert–Schmidt orthonormal bases $(A_i)_{i=1}^{d_A^2}$ and $(B_j)_{j=1}^{d_B^2}$ of the real spaces of local Hermitian matrices. Form the real correlation matrix $C$ with $C_{ij}=\\operatorname{tr}(\\rho(A_i\\otimes B_j))$.\n\nThe order-$h$ compound matrix $\\mathcal{C}_h(C)$ has entries $\\det C_{R,S}$ for all $h$-element row sets $R$ and column sets $S$, with each set enumerated in increasing order. Define $\\mathcal{M}_{h,\\infty}(\\rho)=\\|\\mathcal{C}_h(C)\\|_{2\\to 2}$, the largest singular value of the compound matrix. Does the following inequality hold for every such $\\rho$ and every choice of local bases?\n\n$$\\mathcal{M}_{h,\\infty}(\\rho)\\le\n\\frac{1}{\\sqrt{Dd}}\\left[\n\\frac{D-1}{D(h-1)}\\frac{d-1}{d(h-1)}\n\\right]^{(h-1)/2}.$$",
+          "title": "Peled–Te’eni–Carmi–Cohen correlation minor operator-norm conjecture without filter normal form",
+          "value": "The conjecture asks whether exceeding the threshold in Eq. (12) certifies entanglement for bipartite states with arbitrary reduced states in the given dimension and minor-order range."
+        },
+        "zh": {
+          "statement": "设 $d_A,d_B\\ge 2$ 为整数，$d=\\min\\{d_A,d_B\\}$，$D=\\max\\{d_A,d_B\\}$。取满足 $\\sqrt{Dd}\\le h\\le d^2$ 的整数 $h$。对 $\\mathbb{C}^{d_A}\\otimes\\mathbb{C}^{d_B}$ 上的任意可分密度矩阵 $\\rho$，在两方局部厄米矩阵的实向量空间上分别任取 Hilbert–Schmidt 正交归一基 $(A_i)_{i=1}^{d_A^2}$ 和 $(B_j)_{j=1}^{d_B^2}$。构造实相关矩阵 $C$，其元素为 $C_{ij}=\\operatorname{tr}(\\rho(A_i\\otimes B_j))$。\n\n以所有大小为 $h$ 的行指标集 $R$ 和列指标集 $S$ 为指标，在各集合内按递增顺序取子矩阵。$h$ 阶复合矩阵 $\\mathcal{C}_h(C)$ 的对应元素为 $\\det C_{R,S}$。令 $\\mathcal{M}_{h,\\infty}(\\rho)=\\|\\mathcal{C}_h(C)\\|_{2\\to 2}$，即该复合矩阵的最大奇异值。对所有这样的 $\\rho$ 和所有局部基的选择，下式是否成立？\n\n$$\\mathcal{M}_{h,\\infty}(\\rho)\\le\n\\frac{1}{\\sqrt{Dd}}\\left[\n\\frac{D-1}{D(h-1)}\\frac{d-1}{d(h-1)}\n\\right]^{(h-1)/2}.$$",
+          "title": "Peled–Te’eni–Carmi–Cohen 去掉滤波正规形条件的相关子式算子范数猜想",
+          "value": "这个猜想决定了在给定维数和子式阶数范围内，任意局部约化态的二体系统是否可仅凭相关子式范数超过公式 (12) 的阈值来判定为纠缠态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bar Y. Peled",
+          "Amit Te’eni",
+          "Avishy Carmi",
+          "Eliahu Cohen"
+        ],
+        "locator": "§IV, printed p. 4, Eq. (12) and the conjecture immediately after Theorem 3 beginning “As in Theorem 1, we conjecture”.",
+        "path": "README.md",
+        "prior_credit": "Peled, Te’eni, Carmi and Cohen proved Theorem 3 for separable states in filter normal form and conjectured the extension to all separable states. TrureTuring’s cited fixed Lean declaration refutes the extension with local dimensions 2 and 4 at minor order 3.",
+        "revision": "686316a7592476eddaedef4b8be5028e8c859326",
+        "sha256": "6c5cfc142062b0d3525e41cee9b7b93305e0ab317ac773ba829e733af5a28832"
+      },
+      "state": "preparing",
+      "target_digest": "ffbb75edce084fa729276d9c5421d47b9d2f2c95dbe62c32c70ff152e7ef57de"
+    }
+  }
 }
