@@ -24,6 +24,30 @@
           "value": "这个猜想决定了在给定维数和子式阶数范围内，任意局部约化态的二体系统是否可仅凭相关子式范数超过公式 (12) 的阈值来判定为纠缠态。"
         }
       },
+      "review": {
+        "boundary_cases": "The order satisfies h ≥ 2, so the factors h−1 in Eq. (12) are positive. With a one-dimensional factor the only case admitted by both order bounds is (1,1,1), where the displayed expression is undefined. Appendix D.4 treats the h=1 bound separately.",
+        "correspondence": {
+          "conclusion": "The largest singular value of the order-h compound of the correlation matrix is at most the real expression in Eq. (12), for all inputs satisfying the hypotheses.",
+          "correspondence": "The squared natural-number lower bound is equivalent to the square-root bound, and the real part in corr preserves the real trace of the product of Hermitian matrices. The six Lean helpers implement the definitions and right-hand side in the frozen manuscript.",
+          "definitions": "Section II gives the real Hermitian bases and trace correlations. Section III gives the compound and Schatten norms. Appendix C gives the convex product-state decomposition.",
+          "hypotheses": "The two local dimensions are at least two. The order is an integer satisfying the lower bound of Theorem 3 and the upper bound from §III. The state is separable and the local bases are trace-orthonormal.",
+          "reviewer": "site-review-SlYOWAmLDh60Y6eihalAeOIJX0Xm5AzCCs_O15HSN_0",
+          "scope": "The conjecture ranges over equal and unequal dimensions and allows arbitrary marginals of separable states. Theorem 3 supplies the FNF result, Appendix D.5 supplies conditional evidence, and the pinned TrureTuring declaration supplies a later refutation.",
+          "source_statement": "In arXiv:2005.12079v2, §IV, p. 4, the four authors conjecture immediately after Theorem 3 that Eq. (12) extends to separable states without filter normal form."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses real trace coefficients, determinant of ordered square minors, the L2 operator norm and a real power. The pinned upstream result is a separate proof reference.",
+        "domains": "Finite-dimensional bipartite complex Hilbert spaces have local Hermitian real dimensions da² and db². Lean uses Fin indices for both Hilbert spaces and both ordered basis families.",
+        "evidence": {
+          "audit_sha256": "9591b25391d82cd2f38f4caa1772655be37c2bc0cd6d7e22064c418e2d60f52f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "695a49d225c87116e780323b5203354a31ec6cb88222b5f1ace57af5123c7b37"
+        },
+        "nonvacuity": "For da=db=2 and h=2, both order bounds hold. A product of local density matrices and two normalized Pauli bases give concrete admissible inputs.",
+        "preparer": "site-publication-686316a7592476eddaedef4b8be5028e8c859326",
+        "reviewer": "site-review-SlYOWAmLDh60Y6eihalAeOIJX0Xm5AzCCs_O15HSN_0",
+        "source_sha256": "6c5cfc142062b0d3525e41cee9b7b93305e0ab317ac773ba829e733af5a28832",
+        "target_digest": "ffbb75edce084fa729276d9c5421d47b9d2f2c95dbe62c32c70ff152e7ef57de"
+      },
       "source": {
         "authors": [
           "Bar Y. Peled",
@@ -37,7 +61,7 @@
         "revision": "686316a7592476eddaedef4b8be5028e8c859326",
         "sha256": "6c5cfc142062b0d3525e41cee9b7b93305e0ab317ac773ba829e733af5a28832"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ffbb75edce084fa729276d9c5421d47b9d2f2c95dbe62c32c70ff152e7ef57de"
     }
   }
