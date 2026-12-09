@@ -1,0 +1,138 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d_A,d_B\\ge 2$ be integers, $d=\\min\\{d_A,d_B\\}$, and $D=\\max\\{d_A,d_B\\}$.",
+      "id": "dimensions",
+      "lean_fragment": "  ∀ da db h : ℕ, 2 ≤ da → 2 ≤ db →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $h$ be an integer with $\\sqrt{Dd}\\le h\\le d^2$.",
+      "id": "minor-order",
+      "lean_fragment": "max da db * min da db ≤ h ^ 2 → h ≤ (min da db) ^ 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Separability means that $\\rho=\\sum_{k=1}^{N}w_k\\,\\sigma_k\\otimes\\tau_k$ for some finite family of positive semidefinite trace-one local matrices, with $w_k\\ge0$ and $\\sum_k w_k=1$.",
+      "id": "separable-state",
+      "lean_fragment": "def CorrelationMinorNormFNFTarget.IsSeparable {X Y : Type*} [Fintype X] [Fintype Y]\n    (ρ : Matrix (X × Y) (X × Y) ℂ) : Prop :=\n  ∃ (n : ℕ) (p : Fin n → ℝ) (σ : Fin n → Matrix X X ℂ) (τ : Fin n → Matrix Y Y ℂ),\n    (∀ t, 0 ≤ p t) ∧\n      (∑ t, p t = 1) ∧\n      (∀ t, ((σ t).PosSemidef ∧ (σ t).trace = 1) ∧ ((τ t).PosSemidef ∧ (τ t).trace = 1)) ∧\n      ρ = ∑ t, (p t : ℂ) • (σ t ⊗ₖ τ t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "choose any Hilbert–Schmidt orthonormal bases $(A_i)_{i=1}^{d_A^2}$ and $(B_j)_{j=1}^{d_B^2}$ of the real spaces of local Hermitian matrices.",
+      "id": "local-basis",
+      "lean_fragment": "def CorrelationMinorNormFNFTarget.IsHermBasis {n m : ℕ}\n    (a : Fin m → Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  (∀ i, (a i).IsHermitian) ∧ m = n ^ 2 ∧\n    ∀ i j, (a i * a j).trace = if i = j then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The basis normalization is $\\operatorname{tr}(A_i A_{i'})=\\delta_{ii'}$ and $\\operatorname{tr}(B_j B_{j'})=\\delta_{jj'}$.",
+      "id": "basis-normalization",
+      "lean_fragment": "∀ i j, (a i * a j).trace = if i = j then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Form the real correlation matrix $C$ with $C_{ij}=\\operatorname{tr}(\\rho(A_i\\otimes B_j))$.",
+      "id": "correlation",
+      "lean_fragment": "def CorrelationMinorNormFNFTarget.corr {da db ma mb : ℕ}\n    (ρ : Matrix (Fin da × Fin db) (Fin da × Fin db) ℂ)\n    (a : Fin ma → Matrix (Fin da) (Fin da) ℂ)\n    (b : Fin mb → Matrix (Fin db) (Fin db) ℂ) : Matrix (Fin ma) (Fin mb) ℝ :=\n  fun i j => (ρ * (a i ⊗ₖ b j)).trace.re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The order-$h$ compound matrix $\\mathcal{C}_h(C)$ has entries $\\det C_{R,S}$ for all $h$-element row sets $R$ and column sets $S$, with each set enumerated in increasing order.",
+      "id": "compound",
+      "lean_fragment": "def CorrelationMinorNormFNFTarget.compound {m n : ℕ} (h : ℕ) (c : Matrix (Fin m) (Fin n) ℝ) :\n    Matrix {r : Finset (Fin m) // r.card = h} {s : Finset (Fin n) // s.card = h} ℝ :=\n  fun r s => (c.submatrix (r.val.orderEmbOfFin r.property)\n    (s.val.orderEmbOfFin s.property)).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $\\mathcal{M}_{h,\\infty}(\\rho)=\\|\\mathcal{C}_h(C)\\|_{2\\to 2}$, the largest singular value of the compound matrix.",
+      "id": "operator-norm",
+      "lean_fragment": "noncomputable def CorrelationMinorNormFNFTarget.cmnInf {m n : ℕ}\n    (h : ℕ) (c : Matrix (Fin m) (Fin n) ℝ) : ℝ := by\n  classical\n  exact ‖CorrelationMinorNormFNFTarget.compound h c‖",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\mathcal{M}_{h,\\infty}(\\rho)\\le\n\\frac{1}{\\sqrt{Dd}}\\left[\n\\frac{D-1}{D(h-1)}\\frac{d-1}{d(h-1)}\n\\right]^{(h-1)/2}.$$",
+      "id": "equation-12",
+      "lean_fragment": "noncomputable def CorrelationMinorNormFNFTarget.bound (da db h : ℕ) : ℝ :=\n  1 / Real.sqrt ((max da db : ℝ) * (min da db : ℝ)) *\n    (((max da db : ℝ) - 1) / ((max da db : ℝ) * ((h : ℝ) - 1)) *\n      (((min da db : ℝ) - 1) / ((min da db : ℝ) * ((h : ℝ) - 1)))) ^\n      (((h : ℝ) - 1) / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following inequality hold for every such $\\rho$ and every choice of local bases?",
+      "id": "universal-no-fnf",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ da db h : ℕ, 2 ≤ da → 2 ≤ db →\n    max da db * min da db ≤ h ^ 2 → h ≤ (min da db) ^ 2 →\n    ∀ (ρ : Matrix (Fin da × Fin db) (Fin da × Fin db) ℂ),\n      CorrelationMinorNormFNFTarget.IsSeparable ρ →\n    ∀ (a : Fin (da ^ 2) → Matrix (Fin da) (Fin da) ℂ)\n      (b : Fin (db ^ 2) → Matrix (Fin db) (Fin db) ℂ),\n      CorrelationMinorNormFNFTarget.IsHermBasis a →\n      CorrelationMinorNormFNFTarget.IsHermBasis b →\n      CorrelationMinorNormFNFTarget.cmnInf h (CorrelationMinorNormFNFTarget.corr ρ a b) ≤\n        CorrelationMinorNormFNFTarget.bound da db h",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The local reduced states may be arbitrary.",
+      "id": "arbitrary-marginals",
+      "lean_fragment": "    ∀ (ρ : Matrix (Fin da × Fin db) (Fin da × Fin db) ℂ),\n      CorrelationMinorNormFNFTarget.IsSeparable ρ →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-686316a7592476eddaedef4b8be5028e8c859326",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target encodes the positive universal claim using bipartite separability, trace-orthonormal local Hermitian bases, the Euclidean operator norm of the compound, and Eq. (12).",
+      "credit": "Bar Y. Peled, Amit Te’eni, Avishy Carmi and Eliahu Cohen proved Theorem 3 under filter normal form and proposed the extension in arXiv:2005.12079v2. The cited fixed TrureTuring declaration gives the later refutation.",
+      "motivation": "An upper bound valid for every separable state would let an observed excess of the correlation minor operator norm certify bipartite entanglement in the stated dimension and order range.",
+      "statement": "Let $d_A,d_B\\ge 2$ be integers, $d=\\min\\{d_A,d_B\\}$, and $D=\\max\\{d_A,d_B\\}$. Let $h$ be an integer with $\\sqrt{Dd}\\le h\\le d^2$. For a separable density matrix $\\rho$ on $\\mathbb{C}^{d_A}\\otimes\\mathbb{C}^{d_B}$, choose any Hilbert–Schmidt orthonormal bases $(A_i)_{i=1}^{d_A^2}$ and $(B_j)_{j=1}^{d_B^2}$ of the real spaces of local Hermitian matrices. Form the real correlation matrix $C$ with $C_{ij}=\\operatorname{tr}(\\rho(A_i\\otimes B_j))$.\n\nThe order-$h$ compound matrix $\\mathcal{C}_h(C)$ has entries $\\det C_{R,S}$ for all $h$-element row sets $R$ and column sets $S$, with each set enumerated in increasing order. Define $\\mathcal{M}_{h,\\infty}(\\rho)=\\|\\mathcal{C}_h(C)\\|_{2\\to 2}$, the largest singular value of the compound matrix. Does the following inequality hold for every such $\\rho$ and every choice of local bases?\n\n$$\\mathcal{M}_{h,\\infty}(\\rho)\\le\n\\frac{1}{\\sqrt{Dd}}\\left[\n\\frac{D-1}{D(h-1)}\\frac{d-1}{d(h-1)}\n\\right]^{(h-1)/2}.$$",
+      "title": "Peled–Te’eni–Carmi–Cohen correlation minor operator-norm conjecture without filter normal form"
+    },
+    "zh": {
+      "contribution": "Lean 目标把猜想写成全称肯定命题，形式化二体可分性、局部厄米正交归一基、复合矩阵的欧氏算子范数及公式（12）的上界。",
+      "credit": "Bar Y. Peled、Amit Te’eni、Avishy Carmi 和 Eliahu Cohen 在滤波正规形下证明定理 3，并在 arXiv:2005.12079v2 中提出去掉该条件的猜想。所引固定版本的 TrureTuring 声明给出后续否证。",
+      "motivation": "若公式（12）对所有可分态都给出上界，那么在题设维数和子式阶数范围内，测得相关子式算子范数超过该阈值即可判定二体态有纠缠。",
+      "statement": "设 $d_A,d_B\\ge 2$ 为整数，$d=\\min\\{d_A,d_B\\}$，$D=\\max\\{d_A,d_B\\}$。取满足 $\\sqrt{Dd}\\le h\\le d^2$ 的整数 $h$。对 $\\mathbb{C}^{d_A}\\otimes\\mathbb{C}^{d_B}$ 上的任意可分密度矩阵 $\\rho$，在两方局部厄米矩阵的实向量空间上分别任取 Hilbert–Schmidt 正交归一基 $(A_i)_{i=1}^{d_A^2}$ 和 $(B_j)_{j=1}^{d_B^2}$。构造实相关矩阵 $C$，其元素为 $C_{ij}=\\operatorname{tr}(\\rho(A_i\\otimes B_j))$。\n\n以所有大小为 $h$ 的行指标集 $R$ 和列指标集 $S$ 为指标，在各集合内按递增顺序取子矩阵。$h$ 阶复合矩阵 $\\mathcal{C}_h(C)$ 的对应元素为 $\\det C_{R,S}$。令 $\\mathcal{M}_{h,\\infty}(\\rho)=\\|\\mathcal{C}_h(C)\\|_{2\\to 2}$，即该复合矩阵的最大奇异值。对所有这样的 $\\rho$ 和所有局部基的选择，下式是否成立？\n\n$$\\mathcal{M}_{h,\\infty}(\\rho)\\le\n\\frac{1}{\\sqrt{Dd}}\\left[\n\\frac{D-1}{D(h-1)}\\frac{d-1}{d(h-1)}\n\\right]^{(h-1)/2}.$$",
+      "title": "Peled–Te’eni–Carmi–Cohen 去掉滤波正规形条件的相关子式算子范数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-184716-1C4C-PeledTeeniCarmiCohenCorrelationMinorNormFNF",
+  "review_scope": {
+    "boundary_cases": "The order satisfies h ≥ 2, so the factors h−1 in Eq. (12) are positive. With a one-dimensional factor the only case admitted by both order bounds is (1,1,1), where the displayed expression is undefined. Appendix D.4 treats the h=1 bound separately.",
+    "correspondence": {
+      "conclusion": "The largest singular value of the order-h compound of the correlation matrix is at most the real expression in Eq. (12), for all inputs satisfying the hypotheses.",
+      "correspondence": "The squared natural-number lower bound is equivalent to the square-root bound, and the real part in corr preserves the real trace of the product of Hermitian matrices. The six Lean helpers implement the definitions and right-hand side in the frozen manuscript.",
+      "definitions": "Section II gives the real Hermitian bases and trace correlations. Section III gives the compound and Schatten norms. Appendix C gives the convex product-state decomposition.",
+      "hypotheses": "The two local dimensions are at least two. The order is an integer satisfying the lower bound of Theorem 3 and the upper bound from §III. The state is separable and the local bases are trace-orthonormal.",
+      "reviewer": "site-review-SlYOWAmLDh60Y6eihalAeOIJX0Xm5AzCCs_O15HSN_0",
+      "scope": "The conjecture ranges over equal and unequal dimensions and allows arbitrary marginals of separable states. Theorem 3 supplies the FNF result, Appendix D.5 supplies conditional evidence, and the pinned TrureTuring declaration supplies a later refutation.",
+      "source_statement": "In arXiv:2005.12079v2, §IV, p. 4, the four authors conjecture immediately after Theorem 3 that Eq. (12) extends to separable states without filter normal form."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses real trace coefficients, determinant of ordered square minors, the L2 operator norm and a real power. The pinned upstream result is a separate proof reference.",
+    "domains": "Finite-dimensional bipartite complex Hilbert spaces have local Hermitian real dimensions da² and db². Lean uses Fin indices for both Hilbert spaces and both ordered basis families.",
+    "nonvacuity": "For da=db=2 and h=2, both order bounds hold. A product of local density matrices and two normalized Pauli bases give concrete admissible inputs.",
+    "preparer": "site-publication-686316a7592476eddaedef4b8be5028e8c859326",
+    "reviewer": "site-review-SlYOWAmLDh60Y6eihalAeOIJX0Xm5AzCCs_O15HSN_0",
+    "source_sha256": "6c5cfc142062b0d3525e41cee9b7b93305e0ab317ac773ba829e733af5a28832",
+    "target_digest": "ffbb75edce084fa729276d9c5421d47b9d2f2c95dbe62c32c70ff152e7ef57de"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bar Y. Peled",
+      "Amit Te’eni",
+      "Avishy Carmi",
+      "Eliahu Cohen"
+    ],
+    "locator": "§IV, printed p. 4, Eq. (12) and the conjecture immediately after Theorem 3 beginning “As in Theorem 1, we conjecture”.",
+    "path": "README.md",
+    "prior_credit": "Peled, Te’eni, Carmi and Cohen proved Theorem 3 for separable states in filter normal form and conjectured the extension to all separable states. TrureTuring’s cited fixed Lean declaration refutes the extension with local dimensions 2 and 4 at minor order 3.",
+    "revision": "686316a7592476eddaedef4b8be5028e8c859326",
+    "sha256": "6c5cfc142062b0d3525e41cee9b7b93305e0ab317ac773ba829e733af5a28832"
+  },
+  "source_digest": "6c5cfc142062b0d3525e41cee9b7b93305e0ab317ac773ba829e733af5a28832",
+  "sources": {
+    "README.md": {
+      "sha256": "6c5cfc142062b0d3525e41cee9b7b93305e0ab317ac773ba829e733af5a28832"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder Kronecker MatrixOrder Matrix.Norms.L2Operator\n\n/-- A Hilbert–Schmidt orthonormal basis of the real space of Hermitian matrices. -/\ndef CorrelationMinorNormFNFTarget.IsHermBasis {n m : ℕ}\n    (a : Fin m → Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  (∀ i, (a i).IsHermitian) ∧ m = n ^ 2 ∧\n    ∀ i j, (a i * a j).trace = if i = j then 1 else 0\n\n/-- A finite convex combination of tensor products of local density matrices. -/\ndef CorrelationMinorNormFNFTarget.IsSeparable {X Y : Type*} [Fintype X] [Fintype Y]\n    (ρ : Matrix (X × Y) (X × Y) ℂ) : Prop :=\n  ∃ (n : ℕ) (p : Fin n → ℝ) (σ : Fin n → Matrix X X ℂ) (τ : Fin n → Matrix Y Y ℂ),\n    (∀ t, 0 ≤ p t) ∧\n      (∑ t, p t = 1) ∧\n      (∀ t, ((σ t).PosSemidef ∧ (σ t).trace = 1) ∧ ((τ t).PosSemidef ∧ (τ t).trace = 1)) ∧\n      ρ = ∑ t, (p t : ℂ) • (σ t ⊗ₖ τ t)\n\n/-- Correlation coefficients in the two local bases. -/\ndef CorrelationMinorNormFNFTarget.corr {da db ma mb : ℕ}\n    (ρ : Matrix (Fin da × Fin db) (Fin da × Fin db) ℂ)\n    (a : Fin ma → Matrix (Fin da) (Fin da) ℂ)\n    (b : Fin mb → Matrix (Fin db) (Fin db) ℂ) : Matrix (Fin ma) (Fin mb) ℝ :=\n  fun i j => (ρ * (a i ⊗ₖ b j)).trace.re\n\n/-- The order-h compound, using increasing row and column indices in each minor. -/\ndef CorrelationMinorNormFNFTarget.compound {m n : ℕ} (h : ℕ) (c : Matrix (Fin m) (Fin n) ℝ) :\n    Matrix {r : Finset (Fin m) // r.card = h} {s : Finset (Fin n) // s.card = h} ℝ :=\n  fun r s => (c.submatrix (r.val.orderEmbOfFin r.property)\n    (s.val.orderEmbOfFin s.property)).det\n\n/-- The Schatten infinity norm, i.e. the Euclidean operator norm of the compound. -/\nnoncomputable def CorrelationMinorNormFNFTarget.cmnInf {m n : ℕ}\n    (h : ℕ) (c : Matrix (Fin m) (Fin n) ℝ) : ℝ := by\n  classical\n  exact ‖CorrelationMinorNormFNFTarget.compound h c‖\n\n/-- The bound in equation (12) of arXiv:2005.12079v2. -/\nnoncomputable def CorrelationMinorNormFNFTarget.bound (da db h : ℕ) : ℝ :=\n  1 / Real.sqrt ((max da db : ℝ) * (min da db : ℝ)) *\n    (((max da db : ℝ) - 1) / ((max da db : ℝ) * ((h : ℝ) - 1)) *\n      (((min da db : ℝ) - 1) / ((min da db : ℝ) * ((h : ℝ) - 1)))) ^\n      (((h : ℝ) - 1) / 2)\n\n/-- The conjecture following Theorem 3, with arbitrary separable states. -/\ndef wishpool_target_prop : Prop :=\n  ∀ da db h : ℕ, 2 ≤ da → 2 ≤ db →\n    max da db * min da db ≤ h ^ 2 → h ≤ (min da db) ^ 2 →\n    ∀ (ρ : Matrix (Fin da × Fin db) (Fin da × Fin db) ℂ),\n      CorrelationMinorNormFNFTarget.IsSeparable ρ →\n    ∀ (a : Fin (da ^ 2) → Matrix (Fin da) (Fin da) ℂ)\n      (b : Fin (db ^ 2) → Matrix (Fin db) (Fin db) ℂ),\n      CorrelationMinorNormFNFTarget.IsHermBasis a →\n      CorrelationMinorNormFNFTarget.IsHermBasis b →\n      CorrelationMinorNormFNFTarget.cmnInf h (CorrelationMinorNormFNFTarget.corr ρ a b) ≤\n        CorrelationMinorNormFNFTarget.bound da db h\n",
+    "state": "preparing",
+    "target_digest": "ffbb75edce084fa729276d9c5421d47b9d2f2c95dbe62c32c70ff152e7ef57de"
+  },
+  "target_id": "proposition"
+}
